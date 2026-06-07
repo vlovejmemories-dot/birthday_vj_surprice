@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My World ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+overflow-x:hidden;
+overflow-y:auto;
+background:linear-gradient(-45deg,#ff4d88,#ff8acb,#7a5cff,#00d4ff);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+color:#fff;
+}
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+.screen{
+display:none;
+min-height:calc(100vh - 120px);
+width:100%;
+padding-top:90px;
+padding-bottom:70px;
+overflow-y:auto;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+}
+.active{display:flex}
+.glass{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+max-width:850px;
+width:95%;
+overflow:visible; /* IMPORTANT */
+box-shadow:0 10px 40px rgba(0,0,0,.25);
+margin-top:20px;
+margin-bottom:20px;
+}
+
+.gallery-wrapper{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    perspective:2500px;
+    margin-top:60px;
+    padding:120px 0;
+    overflow:visible;
+}
+
+.gallery{
+    width:900px;
+    height:900px;   /* increased height */
+    position:relative;
+    transform-style:preserve-3d;
+    animation:spin 35s linear infinite;
+}
+
+.gallery img{
+    position:absolute;
+    width:240px;
+    height:450px;
+
+    left:50%;
+    top:50%;
+
+    margin-left:-120px;
+    margin-top:-180px;
+
+    object-fit:cover;
+    border-radius:20px;
+    border:4px solid rgba(255,255,255,.4);
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+}
+
+.gallery img:nth-child(1){transform:rotateY(0deg) translateZ(550px);}
+.gallery img:nth-child(2){transform:rotateY(27.69deg) translateZ(550px);}
+.gallery img:nth-child(3){transform:rotateY(55.38deg) translateZ(550px);}
+.gallery img:nth-child(4){transform:rotateY(83.07deg) translateZ(550px);}
+.gallery img:nth-child(5){transform:rotateY(110.76deg) translateZ(550px);}
+.gallery img:nth-child(6){transform:rotateY(138.45deg) translateZ(550px);}
+.gallery img:nth-child(7){transform:rotateY(166.14deg) translateZ(550px);}
+.gallery img:nth-child(8){transform:rotateY(193.83deg) translateZ(550px);}
+.gallery img:nth-child(9){transform:rotateY(221.52deg) translateZ(550px);}
+.gallery img:nth-child(10){transform:rotateY(249.21deg) translateZ(550px);}
+.gallery img:nth-child(11){transform:rotateY(276.90deg) translateZ(550px);}
+.gallery img:nth-child(12){transform:rotateY(304.59deg) translateZ(550px);}
+.gallery img:nth-child(13){transform:rotateY(332.28deg) translateZ(550px);}
+button{
+padding:14px 28px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin-top:20px;
+font-size:18px;
+}
+.card-wrap{perspective:1500px}
+.card{
+width:340px;height:450px;
+transform-style:preserve-3d;
+transition:1.5s;
+position:relative;
+text-align:center;
+}
+.card.open{transform:rotateY(180deg)}
+.face{
+position:absolute;inset:0;
+backface-visibility:hidden;
+border-radius:25px;
+display:flex;align-items:center;justify-content:center;
+padding:25px;
+}
+.front{background:#ff4d88}
+.back{background:white;color:#333;transform:rotateY(180deg);flex-direction:column}
+#typing{white-space:pre-line;font-size:20px;line-height:1.7}
+.heart{
+position:fixed;
+bottom:-50px;
+animation:float 8s linear infinite;
+}
+@keyframes float{
+to{transform:translateY(-120vh);opacity:0}
+}
+@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.visualizer{
+display:flex;
+justify-content:center;
+align-items:flex-end;
+gap:8px;
+margin:30px 0;
+height:120px;
+}
+.visualizer span{
+width:10px;
+height:40px;
+border-radius:20px;
+background:linear-gradient(
+to top,
+#ff4d88,
+#ffcc70,
+#ffffff
+);
+
+animation:musicWave 1.2s infinite ease-in-out;
+box-shadow:0 0 15px rgba(255,255,255,.6);
+}
+.visualizer span:nth-child(1){
+animation-delay:0s;
+}
+
+.visualizer span:nth-child(2){
+animation-delay:.2s;
+}
+
+.visualizer span:nth-child(3){
+animation-delay:.4s;
+}
+
+.visualizer span:nth-child(4){
+animation-delay:.6s;
+}
+
+.visualizer span:nth-child(5){
+animation-delay:.8s;
+}
+
+.visualizer span:nth-child(6){
+animation-delay:1s;
+}
+
+.visualizer span:nth-child(7){
+animation-delay:1.2s;
+}
+
+@keyframes musicWave{
+
+0%,100%{
+height:30px;
+}
+
+50%{
+height:120px;
+}
+
+}
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:70px;
+z-index:999;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 20px;
+
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(20px);
+
+border-bottom:1px solid rgba(255,255,255,.2);
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+}
+
+.nav-hearts{
+font-size:22px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.2);
+}
+}
+footer{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:50px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(15px);
+
+font-size:18px;
+z-index:999;
+}
+
+.quote-cards{
+margin-top:30px;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+}
+
+.love-card{
+    width:220px;
+min-height:120px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+line-height:1.5;
+padding:20px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(20px);
+border-radius:25px;
+box-shadow:
+0 10px 30px rgba(0,0,0,.2);
+animation:floatCard 4s infinite ease-in-out;
+}
+
+.love-card:nth-child(2){
+animation-delay:1s;
+}
+
+.love-card:nth-child(3){
+animation-delay:2s;
+}
+
+@keyframes floatCard{
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+.music-btn{
+background:rgba(255,255,255,.2);
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:25px;
+cursor:pointer;
+font-size:16px;
+backdrop-filter:blur(10px);
+}
+#final .glass{
+    max-width:1400px;
+    min-height:1100px;
+    overflow:visible;
+    padding:80px 30px;
+}
+.visualizer{
+
+position:relative;
+
+}
+
+.visualizer::before{
+
+content:'';
+
+position:absolute;
+
+width:180px;
+height:180px;
+
+border-radius:50%;
+
+background:
+radial-gradient(
+rgba(255,255,255,.4),
+transparent
+);
+
+filter:blur(30px);
+
+animation:pulseGlow 3s infinite;
+
+z-index:-1;
+
+}
+
+@keyframes pulseGlow{
+
+50%{
+transform:scale(1.3);
+opacity:.4;
+}
+
+}
+
+.notes{
+margin-top:40px;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+opacity:0;
+pointer-events:none;
+}
+
+.notes.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.note{
+background:rgba(255,255,255,.15);
+padding:30px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+width:280px;
+
+opacity:0;
+transform:translateY(40px);
+
+transition:
+opacity .8s ease,
+transform .8s ease;
+}
+
+.note.visible{
+opacity:1;
+transform:translateY(0);
+}
+.nav-right{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.music-selector{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.music-selector select{
+height:38px;
+padding:0 12px;
+border:none;
+border-radius:20px;
+outline:none;
+font-size:14px;
+}
+
+.music-btn{
+height:38px;
+padding:0 16px;
+background:#ff4d88;
+color:white;
+border:none;
+border-radius:20px;
+cursor:pointer;
+margin:0;
+}
+
+@media (max-width:768px){
+
+/* Navbar */
+.navbar{
+    height:auto;
+    padding:10px;
+    flex-direction:column;
+    gap:10px;
+}
+
+.logo{
+    font-size:18px;
+    text-align:center;
+}
+
+.nav-right{
+    flex-direction:column;
+    gap:8px;
+}
+
+.music-selector{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.music-selector select{
+    width:180px;
+}
+
+/* Final page container */
+.gallery-wrapper{
+    margin-top:40px;
+    padding:100px 0;
+    perspective:1400px;
+    overflow:visible;
+}
+
+.gallery{
+    width:360px;
+    height:550px;   /* more height */
+    overflow:visible;
+    animation:spin 45s linear infinite;
+}
+
+/* Portrait images */
+.gallery img{
+    width:140px;
+    height:240px;
+
+    left:50%;
+    top:50%;
+
+    margin-left:-70px;
+    margin-top:-120px;
+}
+
+/* More spacing between images */
+.gallery img:nth-child(1){transform:rotateY(0deg) translateZ(290px);}
+.gallery img:nth-child(2){transform:rotateY(27.69deg) translateZ(290px);}
+.gallery img:nth-child(3){transform:rotateY(55.38deg) translateZ(290px);}
+.gallery img:nth-child(4){transform:rotateY(83.07deg) translateZ(290px);}
+.gallery img:nth-child(5){transform:rotateY(110.76deg) translateZ(290px);}
+.gallery img:nth-child(6){transform:rotateY(138.45deg) translateZ(290px);}
+.gallery img:nth-child(7){transform:rotateY(166.14deg) translateZ(290px);}
+.gallery img:nth-child(8){transform:rotateY(193.83deg) translateZ(290px);}
+.gallery img:nth-child(9){transform:rotateY(221.52deg) translateZ(290px);}
+.gallery img:nth-child(10){transform:rotateY(249.21deg) translateZ(290px);}
+.gallery img:nth-child(11){transform:rotateY(276.90deg) translateZ(290px);}
+.gallery img:nth-child(12){transform:rotateY(304.59deg) translateZ(290px);}
+.gallery img:nth-child(13){transform:rotateY(332.28deg) translateZ(290px);}
+
+#final .glass{
+    min-height:auto;
+    padding:50px 15px;
+    overflow:visible;
+}
+
+.notes{
+    flex-direction:column;
+    align-items:center;
+}
+
+.note{
+    width:90%;
+    max-width:320px;
+}
+#final h1{
+    font-size:28px;
+    line-height:1.3;
+    padding:0 10px;
+}
+
+#final h2{
+    font-size:20px;
+    line-height:1.4;
+    margin-top:10px;
+}
+
+#final p{
+    font-size:16px;
+    line-height:1.6;
+    padding:0 15px;
+    max-width:320px;
+    margin:auto;
+}
+}
+#finalBtn{
+    display:none;
+    opacity:0;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+❤️ Happy Birthday My World ❤️
+</div>
+
+<div class="nav-right">
+
+<div class="nav-hearts">
+💖 💕 🌹
+</div>
+
+<div class="music-selector">
+
+<select id="languageSelect">
+<option value="">🎵 Language</option>
+<option value="songs/tamil.mp3">Tamil ❤️</option>
+<option value="songs/telugu.mp3" selected>Telugu ❤️</option>
+<option value="songs/kannada.mp3">Kannada ❤️</option>
+<option value="songs/hindi.mp3">Hindi ❤️</option>
+<option value="songs/malayalam.mp3">Malayalam ❤️</option>
+<option value="songs/english.mp3">English ❤️</option>
+</select>
+
+<button class="music-btn" onclick="playSelectedSong()">
+▶ Play
+</button>
+
+</div>
+
+</div>
+
+</nav>
+
+<audio id="song"></audio>
+<section id="welcome" class="screen active">
+
+<div class="glass">
+
+<h1>❤️ Hey Beautiful ❤️</h1>
+
+<p>I have something special waiting for you...</p>
+
+<button onclick="openCard()">
+🎁 Do You Want A Surprise?
+</button>
+
+<div class="quote-cards">
+
+<div class="love-card">
+💖
+<br>
+You are the reason behind my happiness,
+my sunshine and my forever favorite person..
+</div>
+
+<div class="love-card">
+🌹
+<br>
+Every love story is beautiful,
+but ours is my favorite.
+</div>
+
+<div class="love-card">
+✨
+<br>
+You make ordinary moments magical.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="cardPage" class="screen">
+<div class="card-wrap">
+<div class="card" id="card">
+<div class="face front">
+    <h1>Happy Birthday My World ❤️</h1></div>
+<div class="face back">
+
+<h2>To My Beautiful Love ❤️</h2>
+<br/>
+
+<p>
+
+On this special day,
+I just want to remind you
+how much you mean to me.
+
+You are my happiness.
+You are my strength.
+You are my peace.
+
+Happy Birthday My World ❤️
+
+</p>
+
+<button onclick="openStory()">
+
+❤️ Read My Heart
+
+</button>
+
+</div>
+</div>
+</div>
+</section>
+
+<section id="story" class="screen">
+<div class="glass">
+<h1>❤️ My Love Letter ❤️</h1>
+<div id="typing"></div>
+<button id="finalBtn" onclick="openFinal()" style="display:none;">
+    🎉 Final Surprise
+</button>
+</div>
+</section>
+
+<section id="final" class="screen">
+
+<div class="glass">
+
+ <h1>❤️ HAPPY BIRTHDAY MY WORLD ❤️</h1>
+
+<h2>I Love You Forever ❤️</h2>
+<p>
+  Thank you for making my life beautiful.
+</p>
+
+<div class="visualizer">
+
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+<div class="gallery-wrapper">
+
+<div class="gallery">
+
+<img src="images/1.png">
+<img src="images/2.png">
+<img src="images/3.png">
+<img src="images/5.png">
+<img src="images/4.png">
+<img src="images/6.png">
+<img src="images/9.png">
+<img src="images/10.png">
+<img src="images/7.png">
+<img src="images/11.png">
+<img src="images/12.png">
+<img src="images/13.png">
+<img src="images/8.png">
+
+</div>
+
+</div>
+
+<p style="margin-top:20px">
+You are my today, tomorrow and forever ❤️
+</p>
+
+</div>
+<div class="notes" id="loveNotes">
+
+<div class="note">
+<h3>💌 Love Letter</h3>
+<p>
+Thank you for filling my life with laughter,
+dreams and endless love.
+</p>
+</div>
+
+<div class="note">
+<h3>🌹 My Promise</h3>
+<p>
+I promise to stand beside you,
+support you and love you every day.
+</p>
+</div>
+
+<div class="note">
+<h3>✨ Birthday Blessing</h3>
+<p>
+May all your dreams come true
+and your heart always stay happy.
+</p>
+</div>
+
+</div>
+
+
+
+</section>
+
+
+<footer>
+
+❤️ Made With Endless Love ❤️
+
+</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function openCard(){
+show('cardPage');
+setTimeout(()=>document.getElementById('card').classList.add('open'),500);
+}
+function openStory(){
+show('story');
+typeWriter();
+}
+const msg=`❤️My Dearest Love ❤️
+
+❤️Every smile of yours brightens my day ❤️.
+❤️ Every hug from you feels like home ❤️.
+💕 You are my happiness 💕.
+💕 You are my peace 💕.
+💕 You are my world 💕.
+❤️ You are my today and all of my tomorrows ❤️
+🌹 My favorite place is beside you 🌹
+✨ Every love story is beautiful, but ours is my favorite ✨
+💕 Happy Birthday My Queen 💕
+💖 Forever Yours 💖
+Happy Birthday My Love ❤️`;
+let i=0;
+function typeWriter(){
+
+    if(i < msg.length){
+
+        document.getElementById('typing').innerHTML += msg.charAt(i);
+        i++;
+
+        setTimeout(typeWriter, 40);
+
+    }else{
+
+        // Typing completed
+        const btn = document.getElementById("finalBtn");
+
+        btn.style.display = "inline-block";
+
+        btn.style.opacity = "0";
+        btn.style.transform = "translateY(20px)";
+
+        setTimeout(() => {
+            btn.style.transition = "all .8s ease";
+            btn.style.opacity = "1";
+            btn.style.transform = "translateY(0)";
+        }, 100);
+
+    }
+}
+function openFinal(){
+
+show('final');
+const song = document.getElementById("song");
+
+    if(!song.src){
+        song.src = "songs/telugu.mp3";
+        song.load();
+    }
+    song.play();
+
+const notes = document.getElementById("loveNotes");
+
+setTimeout(()=>{
+
+notes.classList.add("show");
+
+const cards = document.querySelectorAll("#loveNotes .note");
+
+cards.forEach((card,index)=>{
+
+setTimeout(()=>{
+card.classList.add("visible");
+}, index * 800);
+
+});
+
+},2000);
+
+}
+setInterval(()=>{
+let h=document.createElement('div');
+h.className='heart';
+h.innerHTML=['❤️','💖','💕','💘'][Math.floor(Math.random()*4)];
+h.style.left=Math.random()*100+'vw';
+h.style.fontSize=(20+Math.random()*25)+'px';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},400);
+
+const song = document.getElementById("song");
+
+function toggleMusic(){
+
+if(song.paused){
+
+song.play();
+
+}else{
+
+song.pause();
+
+}
+
+}
+
+function playSelectedSong(){
+
+const song = document.getElementById("song");
+const selected = document.getElementById("languageSelect").value;
+song.src = selected;
+song.load();
+song.play();
+
+}
+</script>
+</body>
+</html>
